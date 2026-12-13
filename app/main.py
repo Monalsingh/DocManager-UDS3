@@ -13,6 +13,15 @@ sys.path.append(BASE_DIR)
 
 from db.database import init_db
 
+from core.services import DocumentService
+
+
+
+
+
+
+service = DocumentService()
+
 st.set_page_config(page_title="DocManager",layout="wide")
 
 st.title("🗂️ Smart PDF Document Manager")
@@ -24,9 +33,18 @@ init_db()
 tabs = st.tabs(["Upload", "Search & View", "Analytics"])
 
 with tabs[0]:
-    # logic for upload
-    pass
+    st.header("Upload PDF")
+    uploaded_file = st.file_uploader("Upload PDF", type=["pdf"])
+    tags = st.text_input("Tags (comma separated)")
+    description = st.text_area("Description")
+    lecture_date = st.date_input("Lecture Date (optional)", value=None)
 
+    if st.button("Upload"):
+
+        if uploaded_file:
+            service.upload_document(uploaded_file, tags, description, lecture_date)
+        else :
+            st.error("Please upload a file")
 
 with tabs[1]:
     # logic for search & view

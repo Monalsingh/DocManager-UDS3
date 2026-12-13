@@ -1,3 +1,5 @@
 .venv/
 *.db
 *.pyc
+*.pdf
+*.png

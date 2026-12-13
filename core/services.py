@@ -4,6 +4,7 @@ from core.file_manager import FileManager
 from core.thumbnail import ThumbnailGenerator
 from core.reader import PDFReader
 from db.repository import DocumentRepository
+from core.models import Document
 
 class DocumentService:
     
@@ -31,6 +32,20 @@ class DocumentService:
         # upload-date
         upload_date = datetime.now().strftime("%Y-%m-%d")
 
+        doc = Document(
+            id=None,
+            name=uploaded_file.name,
+            path=file_path,
+            thumbnail_path=thumbnail_path,
+            tags=tags,
+            description=description,
+            upload_date=datetime.now().strftime("%Y-%m-%d"),
+            lecture_date=lecture_date,
+            total_pages=total_pages
+        )
+
         # 6. Save to db
-        self.repo.add_document((uploaded_file.name, file_path, thumbnail_path, tags, description, upload_date, lecture_date, total_pages))
-        
+        self.repo.add_document(doc)
+
+    def search_document(self, tag=None, date=None):
+        return self.repo.search_documents(tag, date)
